@@ -2,83 +2,168 @@
 
 ## Sobre o projeto
 
-Este projeto tem como objetivo analisar dados de voos dos Estados Unidos, abrangendo o período de janeiro de 2025 a agosto de 2026, para identificar padrões de atrasos e cancelamentos.
+Este projeto de análise de dados investiga atrasos, cancelamentos e desempenho operacional de companhias aéreas e aeroportos dos Estados Unidos, utilizando dados referentes ao período de janeiro de 2025 a agosto de 2026.
 
-A análise busca compreender o desempenho das companhias aéreas, identificar aeroportos com maiores índices de atrasos e investigar como fatores temporais podem influenciar a pontualidade dos voos.
+O objetivo é identificar padrões operacionais, avaliar indicadores de pontualidade e cancelamento e investigar fatores temporais associados aos atrasos dos voos.
 
-## Pergunta de negócio
+O projeto utiliza Python, Pandas, SQL, Excel e Power BI para explorar, preparar, analisar e visualizar os dados.
 
-Como identificar padrões de atrasos e cancelamentos de voos nos Estados Unidos e avaliar o desempenho das companhias aéreas e dos aeroportos com base nos dados históricos de 2025 e 2026?
+## Perguntas de negócio
+
+A análise busca responder às seguintes perguntas:
+
+1. Quais companhias aéreas apresentam o melhor desempenho operacional, considerando pontualidade, cancelamentos e volume de voos?
+2. Quais aeroportos apresentam maior movimentação e quais possuem os maiores índices de atrasos?
+3. Quais dias da semana e meses apresentam as maiores taxas de atraso nos voos?
 
 ## Objetivos da análise
 
 - Avaliar o desempenho das companhias aéreas considerando pontualidade, cancelamentos e volume de voos.
 - Identificar aeroportos com maior movimentação e maiores índices de atrasos.
 - Investigar quais dias da semana e meses apresentam maiores taxas de atrasos.
-- Desenvolver análises e visualizações que facilitem a interpretação dos resultados.
+- Desenvolver indicadores e visualizações que facilitem a interpretação dos resultados.
+- Documentar os critérios metodológicos, resultados e conclusões das análises.
 
-## Ferramentas utilizadas
+## Ferramentas e tecnologias
 
-- **SQL:** consultas, filtros, agrupamentos e relacionamentos entre tabelas.
-- **Python:** linguagem utilizada para exploração e análise dos dados.
-- **Pandas:** biblioteca para tratamento, organização e manipulação dos dados.
-- **Excel:** apoio na organização e análise das informações.
-- **Power BI:** criação de dashboards e visualizações interativas.
+- **Python:** linguagem utilizada para exploração, tratamento e análise dos dados.
+- **Pandas:** biblioteca para manipulação, organização e análise de dados.
+- **SQL (DuckDB):** ferramenta prevista para executar consultas SQL, realizar filtros, agrupamentos e relacionamentos entre os dados nas próximas etapas do projeto.
+- **Excel:** apoio na organização, conferência e análise das informações.
+- **Power BI:** desenvolvimento de dashboards e visualizações interativas.
+- **Git e GitHub:** versionamento e documentação do projeto.
 
 ## Base de dados
 
 O projeto utiliza o dataset **US Flight Delays & Cancellations (2025–2026)**, disponibilizado na plataforma Kaggle pelo usuário `samuelpombourcq`.
 
-- **Fonte original:** U.S. Bureau of Transportation Statistics (BTS).
+- **Fonte original informada:** U.S. Bureau of Transportation Statistics (BTS).
 - **Plataforma:** Kaggle.
 - **Período:** janeiro de 2025 a agosto de 2026.
-- **Licença informada:** CC0 (domínio público), conforme a descrição do dataset.
+- **Licença informada na página do dataset:** CC0 (domínio público).
 
-**Link para download:**  
-https://www.kaggle.com/datasets/samuelpombourcq/us-flight-delays-and-cancellations-2025-2026
+**Fonte:** https://www.kaggle.com/datasets/samuelpombourcq/us-flight-delays-and-cancellations-2025-2026
 
 ### Arquivos utilizados
 
-O dataset disponibiliza cinco arquivos. Neste projeto, serão utilizados três:
+O conjunto de dados disponibiliza cinco arquivos. Neste projeto, são utilizados três:
 
 | Arquivo | Registros | Descrição |
 |---|---:|---|
 | `flights_sample.csv` | 500.000 | Informações individuais dos voos |
-| `airlines.csv` | 14 | Informações das companhias aéreas |
-| `airports.csv` | 361 | Informações dos aeroportos |
+| `airlines.csv` | 14 | Indicadores e informações das companhias aéreas |
+| `airports.csv` | 361 | Informações e características dos aeroportos |
 
-Os arquivos `daily_airport_stats.csv` e `flights.parquet` não serão utilizados nesta versão do projeto.
+Os arquivos `daily_airport_stats.csv` e `flights.parquet` não fazem parte do escopo atual do projeto.
 
-### Como reproduzir a análise
+### Estrutura dos dados
 
-1. Acesse o link do Kaggle e baixe o dataset.
-2. Extraia os arquivos baixados.
-3. Crie a pasta `data/raw/` na raiz do projeto.
-4. Coloque nela os três arquivos CSV utilizados.
-5. Instale o DuckDB para executar as consultas SQL.
-6. Execute os arquivos SQL disponíveis no repositório.
+Os principais relacionamentos identificados são:
 
-**Importante:** os arquivos CSV não são armazenados no GitHub, pois estão incluídos no `.gitignore`. Cada pessoa deverá baixá-los diretamente do Kaggle e colocá-los na pasta `data/raw/` para reproduzir a análise.
+- `flights_sample.csv` e `airlines.csv`: relacionamento pela coluna `airline_code`.
+- `flights_sample.csv` e `airports.csv`: relacionamento pelas colunas `origin` e `dest` com `iata_code`, conforme o aeroporto de origem ou destino.
 
-### Banco de dados
+## Perfil inicial dos dados
 
-As consultas SQL serão realizadas utilizando o **DuckDB**, que permite consultar os arquivos CSV diretamente, sem necessidade de importação prévia para um banco de dados.
+A etapa inicial de exploração identificou as seguintes características:
+
+- **Registros:** 500.000 voos.
+- **Colunas:** 40.
+- **Período:** 01/01/2025 a 31/08/2026.
+- **Meses representados:** 20.
+- **Voos cancelados:** 8.884.
+- **Duplicidades:** nenhum registro duplicado foi identificado na verificação inicial.
+
+### Indicadores de atraso
+
+Foram investigadas e validadas as seguintes variáveis:
+
+- `arr_del15`: indicador de atraso na chegada igual ou superior a 15 minutos.
+- `dep_del15`: indicador de atraso na partida igual ou superior a 15 minutos.
+
+Na validação inicial, ambos apresentaram correspondência de 100% com seus respectivos campos de atraso, considerando os registros com valores disponíveis.
+
+Também foi identificado que os 8.884 voos cancelados apresentam valores ausentes em `arr_delay`, comportamento esperado para voos que não chegaram ao destino programado.
+
+### Causas dos atrasos
+
+O conjunto de dados apresenta cinco colunas relacionadas às causas dos atrasos:
+
+- `carrier_delay`: atrasos atribuídos à companhia aérea.
+- `weather_delay`: atrasos relacionados às condições meteorológicas.
+- `nas_delay`: atrasos relacionados ao sistema de tráfego aéreo.
+- `security_delay`: atrasos relacionados à segurança.
+- `late_aircraft_delay`: atrasos relacionados à chegada tardia da aeronave.
+
+Os valores ausentes dessas variáveis também foram investigados durante o perfil inicial dos dados.
+
+## Como reproduzir a análise
+
+Para reproduzir o projeto:
+
+1. Clone este repositório do GitHub.
+2. Baixe o dataset original pela página do Kaggle.
+3. Extraia os arquivos utilizados.
+4. Crie a pasta `dados/` na raiz do projeto.
+5. Coloque os seguintes arquivos nessa pasta:
+   - `flights_sample.csv`
+   - `airlines.csv`
+   - `airports.csv`
+6. Configure o ambiente Python e instale as dependências necessárias para executar os notebooks.
+7. Utilize o DuckDB para executar as consultas SQL, conforme a implementação das análises.
+
+**Importante:** os arquivos CSV não são armazenados no GitHub, pois estão incluídos no `.gitignore`. Portanto, cada pessoa deverá baixar os dados diretamente do Kaggle para reproduzir as análises.
+
+## Estrutura do projeto
+
+A estrutura será organizada para separar os dados, notebooks, consultas SQL e documentação:
+
+```text
+atrasos_voos_data_analysis/
+│
+├── dados/
+│   ├── flights_sample.csv
+│   ├── airlines.csv
+│   └── airports.csv
+│
+├── notebooks/
+│   └── 01_perfil_dados.ipynb
+│
+├── registro/
+│   ├── apostas.md
+│   ├── perfil_dados.md
+│   └── definicoes.md
+│
+├── sql/
+│
+├── README.md
+└── .gitignore
+```
+
+*Estrutura de referência: novos arquivos serão adicionados conforme o desenvolvimento do projeto.*
 
 ## Etapas do projeto
 
 1. Organização e compreensão da base de dados.
-2. Limpeza e tratamento dos dados.
-3. Análise exploratória dos dados (EDA).
-4. Investigação das perguntas de negócio.
-5. Criação de dashboards no Power BI.
-6. Apresentação dos resultados e conclusões.
+2. Inspeção e perfil inicial dos dados.
+3. Definição dos critérios metodológicos.
+4. Preparação e tratamento dos dados.
+5. Desenvolvimento das consultas SQL com DuckDB.
+6. Análise das três perguntas de negócio.
+7. Validação e interpretação dos resultados.
+8. Preparação dos dados e desenvolvimento dos dashboards no Power BI.
+9. Documentação das conclusões e comparação com as hipóteses iniciais.
 
 ## Próximos passos
 
-Após concluir a análise exploratória, poderão ser desenvolvidos modelos de machine learning para investigar a possibilidade de prever atrasos e identificar fatores associados à ocorrência dessas situações.
+Após concluir as análises descritivas e responder às perguntas de negócio, poderão ser exploradas possibilidades de aplicação de técnicas de Machine Learning para investigar a previsão de atrasos de voos.
+
+Essa possibilidade será considerada como uma evolução futura, fora do escopo principal da análise atual.
 
 ## Status do projeto
 
-🚧 Em desenvolvimento.
+**Em desenvolvimento.**
 
-Os resultados, gráficos e dashboards serão adicionados conforme o avanço das etapas de análise.
+A inspeção inicial e o perfil dos dados foram realizados utilizando Python e Pandas. Os relacionamentos entre as tabelas, os indicadores de atraso, os cancelamentos e os primeiros indicadores por companhia aérea também foram investigados.
+
+As próximas etapas envolvem consolidar as definições metodológicas, desenvolver as consultas SQL, aprofundar as análises de negócio e construir os dashboards no Power BI.
