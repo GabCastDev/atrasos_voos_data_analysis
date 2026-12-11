@@ -44,3 +44,28 @@ Data: 08/12/2026
 - **Aposta:** Acredito que haverá pequenas diferenças entre as taxas, pois estamos trabalhando com uma amostra de 500 mil voos.
 - **Resultado:** As taxas calculadas na amostra apresentaram valores próximos aos indicadores de airlines.csv, tanto para pontualidade quanto para cancelamentos. Foram observadas pequenas diferenças entre as companhias.
 - **Significado:** A proximidade dos valores indica que os cálculos realizados na amostra são coerentes com os indicadores disponibilizados em airlines.csv. Entretanto, as diferenças mostram que os resultados não são exatamente iguais, possivelmente devido às diferenças de período, volume de dados e critérios de cálculo.
+
+## Resultados da Q3 — Atrasos por dia da semana e mês
+
+### Dias da semana
+
+A análise utilizou o indicador `arr_del15`, considerando somente voos não cancelados e não desviados.
+
+- Domingo apresentou a maior taxa de atraso na chegada, com **26,43%**.
+- Segunda-feira ficou em segundo lugar, com **24,58%**.
+- Sexta-feira ficou em terceiro lugar, com **24,01%**.
+- Sábado apresentou taxa de **21,78%**.
+
+A hipótese inicial de que sexta-feira e sábado teriam as maiores taxas foi parcialmente confirmada, pois sexta-feira ficou entre os três primeiros dias, mas domingo apresentou o maior percentual.
+
+### Meses
+
+A análise também utilizou `arr_del15`, considerando somente voos não cancelados e não desviados.
+
+- Julho apresentou a maior taxa consolidada de atraso, com **28,58%**.
+- Dezembro ficou em segundo lugar, com **27,34%**.
+- Junho ficou em terceiro lugar, com **27,15%**.
+
+A hipótese inicial de janeiro, novembro e dezembro foi parcialmente confirmada, pois somente dezembro ficou entre os três meses com maiores taxas.
+
+**Observação sobre os períodos:** janeiro a agosto reúnem registros de 2025 e 2026. Setembro a dezembro possuem registros somente de 2025. Portanto, os meses não possuem a mesma cobertura temporal, e essa diferença deve ser considerada na interpretação dos resultados.
