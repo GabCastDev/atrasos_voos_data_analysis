@@ -13,7 +13,8 @@ O projeto utiliza Python, Pandas, SQL, Excel e Power BI para explorar, preparar,
 A análise busca responder às seguintes perguntas:
 
 1. Quais companhias aéreas apresentam o melhor desempenho operacional, considerando pontualidade, cancelamentos e volume de voos?
-2. Quais aeroportos apresentam maior movimentação e quais possuem os maiores índices de atrasos?
+2a. Quais aeroportos apresentam maior movimentação total, considerando partidas e chegadas?
+2b. Quais aeroportos de origem apresentam as maiores taxas de voos com atraso na partida de 15 minutos ou mais?
 3. Quais dias da semana e meses apresentam as maiores taxas de atraso nos voos?
 
 ## Objetivos da análise
